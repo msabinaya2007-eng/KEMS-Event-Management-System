@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance | KEMS</title>
+
+    <link rel="stylesheet" href="css/dstyle.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            KEMS
+        </div>
+
+        <ul class="sidebar-menu">
+
+            <li>
+                <a href="dashboard.html">📊 Dashboard</a>
+            </li>
+
+            <li>
+                <a href="events.html">📅 Events</a>
+            </li>
+
+            <li class="active">
+                <a href="attendance.html">📷 Attendance</a>
+            </li>
+
+            <li>
+                <a href="reports.html">📈 Reports</a>
+            </li>
+
+            <li>
+                <a href="users.html">👥 User Management</a>
+            </li>
+
+            <li>
+                <a href="../index.html">🚪 Logout</a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main -->
+
+    <main class="main-content">
+
+    <div class="attendance-header">
+
+        <h1>Attendance Management</h1>
+
+        <p>
+            Record attendance using QR Code or Barcode scanning.
+        </p>
+
+    </div>
+
+    <div class="attendance-layout">
+
+        <!-- Left Panel -->
+
+        <div class="attendance-panel">
+
+            <h3>Select Event</h3>
+
+            <select>
+                <option>Choose Event</option>
+            </select>
+
+            <h3>Attendance Method</h3>
+
+            <div class="method-cards">
+
+                <div class="method-card" onclick="openCamera()">
+                    <span>📱</span>
+                    <h4>QR Scanner</h4>
+                </div>
+
+                <div class="method-card" onclick="openCamera()">
+                    <span>🏷️</span>
+                    <h4>Barcode Scanner</h4>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Camera Panel -->
+
+        <div class="scanner-panel">
+
+            <div class="scanner-header">
+
+                <h3>Live Scanner</h3>
+
+                <button class="start-btn" onclick="openCamera()">
+                    Start Camera
+                </button>
+
+            </div>
+
+            <div class="camera-box">
+
+                <video id="video" autoplay playsinline></video>
+
+                <div class="camera-placeholder">
+
+                    <span>📷</span>
+
+                    <p>
+                        Camera feed will appear here
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Records -->
+
+    <div class="records-card">
+
+        <h3>Recent Attendance</h3>
+
+        <div class="empty-records">
+
+            No attendance captured yet.
+
+        </div>
+
+    </div>
+
+</main>
+        <!-- CAMERA SCRIPT -->
+
+    <script>
+    async function openCamera() {
+
+        try {
+
+            const stream = await navigator.mediaDevices.getUserMedia({
+                video: true
+            });
+
+            document.getElementById("video").srcObject = stream;
+
+        } catch (error) {
+
+            alert("Camera access denied");
+
+        }
+    }
+    </script>
+
+</body>
+
+</html>

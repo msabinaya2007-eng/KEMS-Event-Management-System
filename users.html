@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management | KEMS</title>
+
+    <link rel="stylesheet" href="css/dstyle.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            KEMS
+        </div>
+
+        <ul class="sidebar-menu">
+
+            <li>
+                <a href="dashboard.html">📊 Dashboard</a>
+            </li>
+
+            <li>
+                <a href="events.html">📅 Events</a>
+            </li>
+
+            <li>
+                <a href="attendance.html">📷 Attendance</a>
+            </li>
+
+            <li>
+                <a href="od-generator.html">📄 OD Generator</a>
+            </li>
+
+            <li>
+                <a href="reports.html">📈 Reports</a>
+            </li>
+
+            <li class="active">
+                <a href="user-management.html">👥 User Management</a>
+            </li>
+
+            <li>
+                <a href="../index.html">🚪 Logout</a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <div class="reports-header">
+
+            <h1>User Management</h1>
+
+            <p>
+                Manage administrators, coordinators and faculty users.
+            </p>
+
+        </div>
+
+        <!-- Stats -->
+
+       <div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <h2>0</h2>
+        <p>Total Users</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🛡️</div>
+        <h2>0</h2>
+        <p>Super Admins</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">📋</div>
+        <h2>0</h2>
+        <p>Coordinators</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🎓</div>
+        <h2>0</h2>
+        <p>Faculties</p>
+    </div>
+
+</div>
+
+        <!-- User Table -->
+
+        <div class="report-table-card">
+
+            <div class="table-header">
+
+                <h2>All Users</h2>
+
+                <button class="export-btn" onclick="openModal()">
+                    + Add User
+                </button>
+
+            </div>
+
+            <table class="report-table">
+
+                <thead>
+
+                    <tbody>
+
+    <tr>
+
+        <td colspan="5" class="empty-table">
+
+            <div class="empty-state">
+
+                <div class="empty-icon">👥</div>
+
+                <h3>No Users Added Yet</h3>
+
+                <p>
+                    Click "Add User" to create your first user.
+                </p>
+
+            </div>
+
+        </td>
+
+    </tr>
+
+</tbody>
+               
+
+            </table>
+
+        </div>
+
+    </main>
+
+    <!-- Add User Modal -->
+
+    <div class="modal" id="userModal">
+
+        <div class="modal-content">
+
+            <span class="close-btn" onclick="closeModal()">
+                &times;
+            </span>
+
+            <h2>Add New User</h2>
+
+            <form>
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text">
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email">
+                </div>
+
+                <div class="form-group">
+                    <label>Department</label>
+                    <input type="text">
+                </div>
+
+                <div class="form-group">
+
+                    <label>Role</label>
+
+                    <select>
+
+                        <option>Faculty</option>
+                        <option>Faculty Coordinator</option>
+                        <option>Dean</option>
+                        <option>Principal</option>
+
+                    </select>
+
+                </div>
+
+                <button class="submit-event">
+                    Add User
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function openModal() {
+            document.getElementById("userModal").style.display = "flex";
+        }
+
+        function closeModal() {
+            document.getElementById("userModal").style.display = "none";
+        }
+
+    </script>
+
+</body>
+
+</html>
