@@ -114,6 +114,17 @@
 
     </div>
 
+    <script>
+const roleCards = document.querySelectorAll('.role-card');
+
+roleCards.forEach(card => {
+    card.addEventListener('click', () => {
+        roleCards.forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+    });
+});
+</script>
+
 </body>
 
 </html>

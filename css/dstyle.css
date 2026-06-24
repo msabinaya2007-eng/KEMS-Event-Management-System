@@ -234,21 +234,30 @@ body{
 
 @media(max-width:900px){
 
+    body{
+        display:block;
+    }
+
     .sidebar{
-        width:80px;
+        position:relative;
+        width:100%;
+        height:auto;
     }
 
     .sidebar-logo{
-        display:none;
+        display:block;
+        text-align:center;
     }
 
-    .sidebar-menu a{
-        text-align:center;
-        padding:15px;
+    .sidebar-menu{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:10px;
     }
 
     .main-content{
-        margin-left:80px;
+        margin-left:0;
     }
 }
 /* ======================= */
@@ -809,117 +818,7 @@ body{
     }
 
 }
-/* ===================== */
-/* OD GENERATOR */
-/* ===================== */
 
-.od-layout{
-
-    display:grid;
-
-    grid-template-columns:1fr 1fr;
-
-    gap:25px;
-}
-
-.od-form-card,
-.od-preview-card{
-
-    background:white;
-
-    padding:30px;
-
-    border-radius:24px;
-
-    box-shadow:0 10px 30px rgba(0,0,0,0.05);
-}
-
-.od-form-card h3,
-.od-preview-card h3{
-
-    margin-bottom:20px;
-}
-
-.od-form-card .form-group{
-
-    margin-bottom:18px;
-}
-
-.od-form-card input,
-.od-form-card select{
-
-    width:100%;
-
-    padding:14px;
-
-    border:1px solid #CBD5E1;
-
-    border-radius:12px;
-}
-
-.generate-btn{
-
-    width:100%;
-
-    margin-top:10px;
-
-    padding:15px;
-
-    border:none;
-
-    border-radius:12px;
-
-    background:#2563EB;
-
-    color:white;
-
-    font-weight:600;
-
-    cursor:pointer;
-}
-
-.preview-box{
-
-    min-height:300px;
-
-    background:#F8FAFC;
-
-    border-radius:16px;
-
-    padding:25px;
-
-    border:1px dashed #CBD5E1;
-
-    margin-bottom:20px;
-}
-
-.download-btn{
-
-    width:100%;
-
-    padding:15px;
-
-    border:none;
-
-    border-radius:12px;
-
-    background:#10B981;
-
-    color:white;
-
-    font-weight:600;
-
-    cursor:pointer;
-}
-
-@media(max-width:900px){
-
-    .od-layout{
-
-        grid-template-columns:1fr;
-    }
-
-}
 /* ===================== */
 /* REPORTS PAGE */
 /* ===================== */
@@ -1122,4 +1021,150 @@ body{
 .empty-state p{
 
     color:#64748B;
+}
+/* ========================= */
+/* MOBILE RESPONSIVENESS */
+/* ========================= */
+
+@media (max-width:768px){
+
+    /* Stack sidebar and content */
+    body{
+        display:block;
+    }
+
+    .sidebar{
+        position:relative;
+        width:100%;
+        height:auto;
+        padding:20px;
+    }
+
+    .sidebar-logo{
+        display:block;
+        margin-bottom:20px;
+        text-align:center;
+    }
+
+    .sidebar-menu{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:10px;
+    }
+
+    .sidebar-menu li{
+        margin-bottom:0;
+    }
+
+    .sidebar-menu a{
+        padding:10px 15px;
+    }
+
+    .main-content{
+        margin-left:0;
+        padding:20px;
+    }
+
+    /* Topbar */
+    .topbar{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+
+    /* Welcome card */
+    .welcome-card{
+        padding:25px;
+    }
+
+    .welcome-card h1{
+        font-size:28px;
+    }
+
+    /* Dashboard cards */
+    .dashboard-grid,
+    .events-grid,
+    .stats-grid{
+        grid-template-columns:1fr;
+    }
+
+    /* Event toolbar */
+    .event-toolbar{
+        flex-direction:column;
+    }
+
+    .event-toolbar input,
+    .event-toolbar select,
+    .create-btn{
+        width:100%;
+    }
+
+    /* Forms */
+    .form-row,
+    .od-layout,
+    .attendance-layout{
+        grid-template-columns:1fr;
+    }
+
+    /* Scanner */
+    .scanner-header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+
+    .camera-box{
+        height:250px;
+    }
+
+    /* Report table */
+    .report-table-card{
+        overflow-x:auto;
+    }
+
+    .report-table{
+        min-width:700px;
+    }
+
+    /* Tables generally */
+    table{
+        min-width:700px;
+    }
+
+    /* Attendance controls */
+    .attendance-controls{
+        flex-direction:column;
+    }
+
+    .attendance-controls select,
+    .mark-btn{
+        width:100%;
+    }
+
+    /* Buttons */
+    .event-actions{
+        flex-direction:column;
+    }
+
+    .event-actions button,
+    .action-btn,
+    .export-btn,
+    .generate-btn,
+    .download-btn,
+    .start-btn{
+        width:100%;
+    }
+
+    /* Reduce paddings */
+    .action-card,
+    .event-card,
+    .attendance-panel,
+    .scanner-panel,
+    .records-card,
+    .report-table-card,
+    .od-form-card,
+    .od-preview-card{
+        padding:20px;
+    }
 }
