@@ -147,24 +147,28 @@
 </main>
         <!-- CAMERA SCRIPT -->
 
-    <script>
-    async function openCamera() {
+<script>
+async function openCamera() {
 
-        try {
+    try {
 
-            const stream = await navigator.mediaDevices.getUserMedia({
-                video: true
-            });
+        const stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+                facingMode: {
+                    ideal: "environment"
+                }
+            }
+        });
 
-            document.getElementById("video").srcObject = stream;
+        document.getElementById("video").srcObject = stream;
 
-        } catch (error) {
+    } catch (error) {
 
-            alert("Camera access denied");
+        alert("Camera access denied");
 
-        }
     }
-    </script>
+}
+</script>
 
 </body>
 
